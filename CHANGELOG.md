@@ -1,0 +1,7 @@
+# Changelog
+
+## 0.1.0
+
+- Added the `human-agent-interaction` entry point and nine standalone capabilities.
+- Added Deliver orchestration with explicit phase reference loading, execution modes, evidence gates, and a human acceptance check.
+- Added shared guidance for visual communication and progressive disclosure, plus bilingual local installation and usage notes.
