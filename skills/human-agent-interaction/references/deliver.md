@@ -1,6 +1,6 @@
 # Deliver · 自主交付
 
-输入是已明确的任务、范围、验收标准及启动模式。Coding 支持 Delegate、Subagent、Inline。Review 支持 Delegate、Subagent、Inline、Native。推荐 Delegate / Delegate。只有用户明确选择或同意时才采用该组合。若必要模式缺失、非法或歧义会影响执行，先确认。模型、配置、执行模式及独立性要求在执行中保持用户选择。
+输入是已明确的任务、范围、验收标准及启动模式。Coding 支持 Delegate、Subagent、Inline。Review 支持 Delegate、Subagent、Inline、Native。Coding 和 Review 各自默认使用 Delegate。任一字段省略时，仅对该字段应用默认值。用户明确指定的合法值优先。显式给出的模式非法或有歧义时，先确认再执行。默认模式也须遵守项目与环境的授权约束，所需能力不可用时上报阻塞。模型、配置、执行模式及独立性要求在执行中保持用户选择。
 
 主 Agent 始终负责设计、任务统筹、整合、核实评审以及最终验证。先恢复项目记录，核对项目 Harness、代码、文档与 Git 状态。若重大需求不明确，读取 [Clarify](clarify.md) 并先澄清。启动授权覆盖已明确范围内的设计、实现、修复和验证。独立 Design 的确认门在此组合调用中豁免。重大需求变化、关键决策和额外授权仍由用户处理。
 

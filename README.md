@@ -24,10 +24,10 @@ In a fresh local Codex session in another project, use `/skills` or type `$` to 
 
 ```text
 $human-agent-interaction deliver
-Coding: Delegate
-Review: Delegate
 Implement the confirmed requirements in docs/feature.md.
 ```
+
+Deliver defaults both Coding and Review to Delegate. Specify either field to override its default.
 
 The word after the skill mention selects a capability. Available selectors are `deliver`, `clarify`, `design`, `delegate`, `review`, `verify`, `explain`, `retro`, and `handoff`.
 

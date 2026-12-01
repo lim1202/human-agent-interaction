@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Default Deliver Coding and Review independently to Delegate when omitted.
+
 ## 0.1.0
 
 - Added the `human-agent-interaction` entry point and nine standalone capabilities.

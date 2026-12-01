@@ -10,10 +10,10 @@ v0.1.0 是纯 Markdown 的 Agent Skill，用于证据化的软件交付。一个
 
 ```text
 $human-agent-interaction deliver
-Coding: Delegate
-Review: Delegate
 按 docs/feature.md 中已确认的需求实施。
 ```
+
+Deliver 的 Coding 和 Review 均默认使用 Delegate，可单独指定任一字段覆盖默认值。
 
 Skill 解读后缀。可用值为 `deliver`、`clarify`、`design`、`delegate`、`review`、`verify`、`explain`、`retro`、`handoff`。可单独输入 `$human-agent-interaction explain` 并附上要解释的内容。
 
