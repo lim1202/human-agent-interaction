@@ -8,6 +8,8 @@ v0.1.0 是纯 Markdown 的 Agent Skill，用于证据化的软件交付。一个
 
 在仓库根目录执行 [用户级符号链接安装步骤](README.md#install-in-local-codex)。安装前检查同名路径，保留已有文件、目录及链接。然后在另一个项目的新本机 Codex 会话用 `/skills` 或输入 `$` 选中 `human-agent-interaction`。
 
+HAI 仅在显式调用时启用。
+
 ```text
 $human-agent-interaction deliver
 按 docs/feature.md 中已确认的需求实施。

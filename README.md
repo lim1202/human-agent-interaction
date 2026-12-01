@@ -22,6 +22,8 @@ In a fresh local Codex session in another project, use `/skills` or type `$` to 
 
 ## Use
 
+Invoke the skill explicitly with `$human-agent-interaction`.
+
 ```text
 $human-agent-interaction deliver
 Implement the confirmed requirements in docs/feature.md.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Require explicit invocation of the skill in Codex.
+
 - Default Deliver Coding and Review independently to Delegate when omitted.
 
 ## 0.1.0

@@ -1,6 +1,6 @@
 ---
 name: human-agent-interaction
-description: Apply a human–agent collaboration workflow for software delivery, requirements clarification, design, task delegation, code review, acceptance verification, technical explanation, retrospectives, or handoff. Use when the user requests one of these workflows or explicitly invokes $human-agent-interaction.
+description: Apply a human–agent collaboration workflow for software delivery, requirements clarification, design, task delegation, code review, acceptance verification, technical explanation, retrospectives, or handoff. Use when the user explicitly invokes $human-agent-interaction.
 metadata:
   version: "0.1.0"
 ---
