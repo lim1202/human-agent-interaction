@@ -1,6 +1,15 @@
 # Deliver · 自主交付
 
-输入是已明确的任务、范围、验收标准及启动模式。Coding 支持 Delegate、Subagent、Inline。Review 支持 Delegate、Subagent、Inline、Native。Coding 和 Review 各自默认使用 Delegate。任一字段省略时，仅对该字段应用默认值。用户明确指定的合法值优先。显式给出的模式非法或有歧义时，先确认再执行。默认模式也须遵守项目与环境的授权约束，所需能力不可用时上报阻塞。模型、配置、执行模式及独立性要求在执行中保持用户选择。
+## 启动交互
+
+如果用户还没说明怎么推进，先简短说明会完成方案设计、实现、评审和验证，并交付结论及最小人工验收步骤。请用户选择：
+
+1. **当前会话直接推进**：主 Agent 完成实现、评审和验证。主 Agent 对自己实现的变更做评审时，明确标注自审。
+2. **委托其他 Agent**：主 Agent 负责设计、统筹和最终验证，按安排委托实现与评审，可使用不同工具。
+
+让用户回复选项或用自然语言说明安排。任务缺失时同轮邀请提供需求或文档位置。取得推进方式和明确任务前，只读取必要的技能规范并等待用户回复。选定后再检查项目、设计、实现、评审或委托。用户已指定推进方式时直接采用，也接受实现和评审的混合安排。
+
+启动前按 [Execution](execution.md) 确认各阶段的执行方式。选择委托时再按 [Delegate](delegate.md) 确定工具和运行方式，仅补齐尚未明确的决定。用户已提供足够信息时继续推进。若要求独立评审，先确认能满足该要求的评审安排。
 
 主 Agent 始终负责设计、任务统筹、整合、核实评审以及最终验证。先恢复项目记录，核对项目 Harness、代码、文档与 Git 状态。若重大需求不明确，读取 [Clarify](clarify.md) 并先澄清。启动授权覆盖已明确范围内的设计、实现、修复和验证。独立 Design 的确认门在此组合调用中豁免。重大需求变化、关键决策和额外授权仍由用户处理。
 
@@ -9,7 +18,7 @@
 | 阶段 | 先读取 | 行动与退出条件 |
 | --- | --- | --- |
 | Design | [Design](design.md) | 主 Agent 明确实施计划和验收标准，完成必要的可行性检查 |
-| Coding | Delegate 时读 [Delegate](delegate.md) | 按选定模式实现。Inline 由主 Agent 直接执行。Subagent 使用当前环境子 Agent，提供任务规范和验收标准，隔离并行写入。主 Agent 核实并整合实际改动 |
+| Coding | Delegate 时读 [Delegate](delegate.md) | 按选定模式实现。Inline 由主 Agent 直接执行。Delegate 通过已确认的执行目标交接任务规范和验收标准。主 Agent 核实并整合实际改动 |
 | Review | [Review](review.md)，Delegate 时再读 [Delegate](delegate.md) | 按选定模式评审实际候选版本。需要修复时回到 Coding，修复后的变更重新评审 |
 | Verify | [Verify](verify.md) | 主 Agent 按验收标准实测。失败时定位根因，回到 Coding 或 Design，再重新评审与验证 |
 | Explain | [Explain](explain.md) 与 [Presentation](presentation.md) | 按证据汇报最终状态、关键变化、评审验证结果、遗留风险和最小人工验收 |

@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-Human–Agent Interaction v0.1.0 is a Markdown-only Agent Skill for evidence-based software delivery. One entry point provides nine capabilities that can run independently or as part of Deliver. The workflow rules are maintained in the [skill references](skills/human-agent-interaction/references).
+Human–Agent Interaction v0.1.0 is an Agent Skill for evidence-based software delivery. One entry point provides nine capabilities that can run independently or as part of Deliver. The workflow rules are maintained in the [skill references](skills/human-agent-interaction/references).
 
 ## Install in local Codex
 
@@ -22,17 +22,14 @@ In a fresh local Codex session in another project, use `/skills` or type `$` to 
 
 ## Use
 
-Invoke the skill explicitly with `$human-agent-interaction`.
+Start with the capability name:
 
 ```text
 $human-agent-interaction deliver
-Implement the confirmed requirements in docs/feature.md.
 ```
 
-Deliver defaults both Coding and Review to Delegate. Specify either field to override its default.
+Deliver explains the workflow and asks how you want to proceed. Choose **work in this session** or **delegate to another agent**. Give the task in the same reply, or state your task and preferred arrangement upfront. For example, ask the current agent to implement and specify a tool and run mode for an independent reviewer.
 
-The word after the skill mention selects a capability. Available selectors are `deliver`, `clarify`, `design`, `delegate`, `review`, `verify`, `explain`, `retro`, and `handoff`.
+The other capabilities are `clarify`, `design`, `review`, `verify`, `explain`, `retro`, `handoff`, and `delegate`. Single capabilities run in the current session unless you request delegation. Use `delegate` directly to hand off a well-bounded task. Delegation accepts any authorized tool and run mode the environment supports. See [Execution](skills/human-agent-interaction/references/execution.md) and [Delegate](skills/human-agent-interaction/references/delegate.md).
 
-Delegate uses locally configured Codex CLI profiles. Review Delegate uses `open-code-review-delegate`; Review Native uses `open-code-review`. See [Delegate](skills/human-agent-interaction/references/delegate.md) and [Review](skills/human-agent-interaction/references/review.md).
-
-For a read-only acceptance check in a fresh session, try `$human-agent-interaction explain` with a small supplied technical example. A useful response gives the conclusion first and identifies evidence gaps. To exercise Deliver, use a disposable workspace and a small confirmed task with both modes set to Inline. Check that the report identifies the review as self-review, cites actual verification and gives a minimal manual acceptance check.
+For a smoke test in a new session, invoke Deliver without a task or execution preference. Expect a description of the workflow and a choice before any work starts. Then try Explain with a short technical example and check that it answers directly.

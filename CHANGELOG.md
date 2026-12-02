@@ -4,7 +4,8 @@
 
 - Require explicit invocation of the skill in Codex.
 
-- Default Deliver Coding and Review independently to Delegate when omitted.
+- Ask how to proceed when Deliver is invoked without an execution preference.
+- Let all task capabilities compose with tool-agnostic delegation and accept natural-language execution choices.
 
 ## 0.1.0
 

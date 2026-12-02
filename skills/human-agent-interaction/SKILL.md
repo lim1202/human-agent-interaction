@@ -7,7 +7,7 @@ metadata:
 
 # Human–Agent Interaction
 
-Interpret the word after `$human-agent-interaction` as the capability below, case-insensitively. The remaining text contains the task, context, and any mode selections. In natural language or with no suffix, infer the capability only when intent is clear. Ask when ambiguity affects scope, side effects, or execution mode.
+Interpret the word after `$human-agent-interaction` as the capability below, case-insensitively. The remaining text contains the task, context, and any preferences stated in natural language. In natural language or with no suffix, infer the capability only when intent is clear. Ask when ambiguity affects scope, side effects, or execution mode.
 
 | Capability | Read |
 | --- | --- |
@@ -21,4 +21,4 @@ Interpret the word after `$human-agent-interaction` as the capability below, cas
 | `retro` | [Retro](references/retro.md) |
 | `handoff` | [Handoff](references/handoff.md) |
 
-Read the selected reference before acting. Read related references when the selected capability calls for them, and read [Presentation](references/presentation.md) before preparing user-facing deliverables. The references define the workflows. Capabilities can stand alone or be composed within the user's authorization. Follow project and environment rules throughout.
+Read the selected reference before acting. Read [Execution](references/execution.md) for shared rules on direct execution and delegation, then read any other references required by that workflow, and read [Presentation](references/presentation.md) before preparing user-facing deliverables. The references define the workflows. Capabilities can stand alone or be composed within the user's authorization. Follow project and environment rules throughout.
