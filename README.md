@@ -35,3 +35,18 @@ In Claude Code or VS Code Copilot, use `/human-agent-interaction deliver`. In Op
 The other capabilities are `clarify`, `design`, `review`, `verify`, `explain`, `retro`, `handoff`, and `delegate`. Single capabilities run in the current session unless you request delegation. Use `delegate` directly to hand off a well-bounded task. Delegation accepts any authorized tool and run mode the environment supports. See [Execution](skills/human-agent-interaction/references/execution.md) and [Delegate](skills/human-agent-interaction/references/delegate.md).
 
 For a smoke test in a new session, invoke Deliver without a task or execution preference. Expect a description of the workflow and a choice before any work starts. Then try Explain with a short technical example and check that it answers directly.
+
+## Cross-host minimum smoke test
+
+For each host named above (Codex, Claude Code, VS Code Copilot, and OpenCode), run both checks once in a fresh session. First send the ordinary request `Explain why this function retries after a timeout.` without a skill ID or activation command. Then make the same request through the explicit `explain` entry using the host syntax above (for OpenCode, explicitly request the skill by ID). Record what the host actually did; the ordinary-request check tests discovery behavior, while the explicit check tests the documented entry point.
+
+Record the host and HAI versions, each check's result, sanitized evidence (for example, a response excerpt or run reference), and what the checks did not cover. Keep configuration inspection separate from runtime evidence: a configured skill path, command, or manifest is configuration-only and does not prove that either request ran as intended. Mark a check untested when only configuration was inspected. Do not include credentials or private profile data in evidence.
+
+| Host | Host / HAI version | Ordinary matching request: result + evidence | Explicit entry: result + evidence | Configuration-only evidence | Not covered |
+| --- | --- | --- | --- | --- | --- |
+| Codex | | | | | |
+| Claude Code | | | | | |
+| VS Code Copilot | | | | | |
+| OpenCode | | | | | |
+
+This is a test procedure and record template; an empty row is not a runtime result. These two checks do not establish behavior for other capabilities, long-running tasks, or every host version.

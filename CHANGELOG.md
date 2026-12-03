@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Configure on-demand skill invocation in Codex, Claude Code, VS Code Copilot, and OpenCode.
+- Clarify safe recovery for uncertain delegated jobs and minimum evidence for independent reviews; add a bilingual cross-host smoke-test procedure.
 
 - Ask how to proceed when Deliver is invoked without an execution preference.
 - Let all task capabilities compose with tool-agnostic delegation and accept natural-language execution choices.
