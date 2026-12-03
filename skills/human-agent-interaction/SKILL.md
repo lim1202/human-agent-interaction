@@ -1,13 +1,14 @@
 ---
 name: human-agent-interaction
-description: Apply a human–agent collaboration workflow for software delivery, requirements clarification, design, task delegation, code review, acceptance verification, technical explanation, retrospectives, or handoff. Use when the user explicitly invokes $human-agent-interaction.
+description: Apply a human–agent collaboration workflow for software delivery, requirements clarification, design, task delegation, code review, acceptance verification, technical explanation, retrospectives, or handoff. Use when the user explicitly invokes this skill.
+disable-model-invocation: true
 metadata:
   version: "0.1.0"
 ---
 
 # Human–Agent Interaction
 
-Interpret the word after `$human-agent-interaction` as the capability below, case-insensitively. The remaining text contains the task, context, and any preferences stated in natural language. In natural language or with no suffix, infer the capability only when intent is clear. Ask when ambiguity affects scope, side effects, or execution mode.
+After the user explicitly invokes this skill, interpret the first argument as the capability below, case-insensitively. The remaining text contains the task, context, and any preferences stated in natural language. In natural language or with no suffix, infer the capability only when intent is clear. Ask when ambiguity affects scope, side effects, or execution mode.
 
 | Capability | Read |
 | --- | --- |
