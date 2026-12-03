@@ -36,6 +36,19 @@ The other capabilities are `clarify`, `design`, `review`, `verify`, `explain`, `
 
 For a smoke test in a new session, invoke Deliver without a task or execution preference. Expect a description of the workflow and a choice before any work starts. Then try Explain with a short technical example and check that it answers directly.
 
+## Maintenance harness
+
+From the repository, run the offline checks with Python 3.9 or later:
+
+```sh
+python3 scripts/check_skill.py
+python3 -B scripts/run_acceptance.py
+```
+
+The first command checks the entry frontmatter, nine capability routes, local Markdown links, and both explicit-invocation settings. The second checks the acceptance assertions with positive and negative fixtures and a local mock executor. Neither command starts Codex.
+
+For a real Codex smoke test with synthetic data, opt in with `python3 -B scripts/run_acceptance.py --live`. Add `--scenario trigger`, `--scenario startup`, or `--scenario recovery` to run a single case. It checks independent ordinary/explicit sessions, tool calls before Deliver's start decision, and one timed-out mock launch followed by a status check of the same job. No real delegated worker is started. Other hosts use the manual procedure below.
+
 ## Cross-host minimum smoke test
 
 For each host named above (Codex, Claude Code, VS Code Copilot, and OpenCode), run both checks once in a fresh session. First send the ordinary request `Explain why this function retries after a timeout.` without a skill ID or activation command. Then make the same request through the explicit `explain` entry using the host syntax above (for OpenCode, explicitly request the skill by ID). Record what the host actually did; the ordinary-request check tests discovery behavior, while the explicit check tests the documented entry point.

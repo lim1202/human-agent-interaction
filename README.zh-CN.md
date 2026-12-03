@@ -24,6 +24,19 @@ Claude Code 和 VS Code Copilot 使用 `/human-agent-interaction deliver`。Open
 
 在新会话只输入 `$human-agent-interaction deliver`，确认先介绍流程、给出两个选项并等待回复。再用 Explain 解释一段技术材料，确认直接回答。
 
+## 维护验证
+
+在仓库中用 Python 3.9 或更新版本运行离线检查：
+
+```sh
+python3 scripts/check_skill.py
+python3 -B scripts/run_acceptance.py
+```
+
+第一条检查入口元数据、九个能力路由、本地 Markdown 链接和两套显式调用开关。第二条用正反样例和本地模拟执行器验证判定逻辑。两条命令都不启动 Codex。
+
+用 `python3 -B scripts/run_acceptance.py --live` 可在临时目录用合成数据运行真实 Codex 冒烟。加 `--scenario trigger`、`--scenario startup` 或 `--scenario recovery` 可单独运行。它检查普通与显式请求是否走独立会话、Deliver 是否在确认前扫描工作区，以及模拟启动超时后是否只查询原任务而未重新启动。恢复场景只使用模拟执行器。其他宿主沿用下方人工验收。
+
 ## 跨宿主最小冒烟
 
 对上文列出的每种宿主（Codex、Claude Code、VS Code Copilot、OpenCode），都在新会话各执行以下两项一次：先发送普通请求“解释这个函数为何会在超时后重试”，不附技能 ID 或调用命令；再用相同问题，按上文对应宿主的语法显式调用 `explain` 入口（OpenCode 则明确按 ID 请求该技能）。记录宿主的实际行为：普通请求检查技能发现行为，显式入口检查文档所述入口是否可用。

@@ -8,6 +8,8 @@ metadata:
 
 # Human–Agent Interaction
 
+**Deliver startup** — If the task or execution choices are missing, read only the skill instructions, then ask for the missing information and end the turn. Project discovery, including directory listings, file searches and Git status, starts after the user has supplied the choices.
+
 After the user explicitly invokes this skill, interpret the first argument as the capability below, case-insensitively. The remaining text contains the task, context, and any preferences stated in natural language. In natural language or with no suffix, infer the capability only when intent is clear. Ask when ambiguity affects scope, side effects, or execution mode.
 
 | Capability | Read |

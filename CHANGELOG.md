@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add offline checks and opt-in Codex smoke tests for skill triggering, Deliver startup, and delegation recovery with a mock executor.
 - Configure on-demand skill invocation in Codex, Claude Code, VS Code Copilot, and OpenCode.
 - Clarify safe recovery for uncertain delegated jobs and minimum evidence for independent reviews; add a bilingual cross-host smoke-test procedure.
 
