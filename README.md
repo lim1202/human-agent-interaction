@@ -28,7 +28,7 @@ Start with the capability name:
 $human-agent-interaction deliver
 ```
 
-Deliver explains the workflow and asks how you want to proceed. Choose **work in this session** or **delegate to another agent**. Give the task in the same reply, or state your task and preferred arrangement upfront. For example, ask the current agent to implement and specify a tool and run mode for an independent reviewer.
+Deliver explains the workflow and asks how you want to proceed. Choose **work in this session** or **delegate to another agent**. Give the task in the same reply, or state your task and preferred arrangement upfront. Design, implementation, review, and verification can each run in the current session or be delegated to a tool and run mode you choose. Deliver asks about any stages or delegation details still undecided.
 
 The other capabilities are `clarify`, `design`, `review`, `verify`, `explain`, `retro`, `handoff`, and `delegate`. Single capabilities run in the current session unless you request delegation. Use `delegate` directly to hand off a well-bounded task. Delegation accepts any authorized tool and run mode the environment supports. See [Execution](skills/human-agent-interaction/references/execution.md) and [Delegate](skills/human-agent-interaction/references/delegate.md).
 

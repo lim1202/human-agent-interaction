@@ -14,7 +14,7 @@ HAI 仅在显式调用时启用。
 $human-agent-interaction deliver
 ```
 
-Deliver 会先说明交付流程，再请你选择**当前会话直接推进**或**委托其他 Agent**。可以一并回复任务，也可以在首条消息直接说明任务和安排，例如「你来实现，用我指定的工具和运行方式另开一个 Agent 做只读评审」。
+Deliver 会先说明交付流程，再请你选择**当前会话直接推进**或**委托其他 Agent**。可以一并回复任务，也可以在首条消息直接说明任务和安排。设计、实现、评审和验证都可单独指定直接执行或委托，并选择各自的工具与运行方式。未确定的安排会集中询问。
 
 其他能力包括 `clarify`、`design`、`review`、`verify`、`explain`、`retro`、`handoff` 和 `delegate`。单项能力默认在当前会话执行，也接受自然语言委托。用 `delegate` 可直接交接任意边界明确的任务。委托目标由用户指定或选择，支持环境中可用且已授权的工具和运行方式。详见[推进方式](skills/human-agent-interaction/references/execution.md)和[任务委托](skills/human-agent-interaction/references/delegate.md)。
 

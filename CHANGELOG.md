@@ -6,6 +6,7 @@
 
 - Ask how to proceed when Deliver is invoked without an execution preference.
 - Let all task capabilities compose with tool-agnostic delegation and accept natural-language execution choices.
+- Let users choose direct execution or a delegation target for each Deliver stage, including Design and Verify.
 
 ## 0.1.0
 
