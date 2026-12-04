@@ -24,4 +24,4 @@ After the user explicitly invokes this skill, interpret the first argument as th
 | `retro` | [Retro](references/retro.md) |
 | `handoff` | [Handoff](references/handoff.md) |
 
-Read the selected reference before acting. Read [Execution](references/execution.md) for shared rules on direct execution and delegation, then read any other references required by that workflow, and read [Presentation](references/presentation.md) before preparing user-facing deliverables. The references define the workflows. Capabilities can stand alone or be composed within the user's authorization. Follow project and environment rules throughout.
+Read [Presentation](references/presentation.md) at startup and apply it to every user-facing update, question, and deliverable. Read the selected reference before acting, [Execution](references/execution.md) for direct execution and delegation, and other references as the workflow requires. The references define the workflows. Capabilities can stand alone or be composed within the user's authorization. Follow project and environment rules throughout.

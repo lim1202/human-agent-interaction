@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Apply concise, plain-language communication throughout the workflow, including progress, decisions, and delegated results.
 - Explain design tradeoffs before implementation, review avoidable complexity, and make verification reports actionable.
 
 - Add offline checks and opt-in Codex smoke tests for skill triggering, Deliver startup, and delegation recovery with a mock executor.
