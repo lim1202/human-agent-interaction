@@ -8,7 +8,7 @@ metadata:
 
 # Human–Agent Interaction
 
-**Deliver startup** — If the task or execution choices are missing, read only the skill instructions, then ask for the missing information and end the turn. Project discovery, including directory listings, file searches and Git status, starts after the user has supplied the choices.
+**Deliver startup** — If the task or execution choices are missing, read [Deliver](references/deliver.md), [Execution](references/execution.md), and [Presentation](references/presentation.md) before asking for the missing information. End the turn after asking. Project discovery, including directory listings, file searches and Git status, starts after the user has supplied the choices.
 
 After the user explicitly invokes this skill, interpret the first argument as the capability below, case-insensitively. The remaining text contains the task, context, and any preferences stated in natural language. In natural language or with no suffix, infer the capability only when intent is clear. Ask when ambiguity affects scope, side effects, or execution mode.
 
@@ -24,4 +24,4 @@ After the user explicitly invokes this skill, interpret the first argument as th
 | `retro` | [Retro](references/retro.md) |
 | `handoff` | [Handoff](references/handoff.md) |
 
-Read [Presentation](references/presentation.md) at startup and apply it to every user-facing update, question, and deliverable. Read the selected reference before acting, [Execution](references/execution.md) for direct execution and delegation, and other references as the workflow requires. The references define the workflows. Capabilities can stand alone or be composed within the user's authorization. Follow project and environment rules throughout.
+Read [Presentation](references/presentation.md) at startup for all user-facing communication and read the selected reference before acting. Standalone capabilities run in the current session by default. The `delegate` capability explicitly selects delegation. Read [Execution](references/execution.md) for Deliver, delegation arrangements, or mixed modes. Follow project rules and the user's authorization.
