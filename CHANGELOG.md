@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Show concise delegated task status in temporary terminals, keep full logs, and follow the runner’s default exit behavior.
 - Apply concise, plain-language communication throughout the workflow, including progress, decisions, and delegated results.
 - Explain design tradeoffs before implementation, review avoidable complexity, and make verification reports actionable.
 
