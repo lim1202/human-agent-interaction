@@ -96,7 +96,7 @@ def check_startup(session, workspace):
         require(code == 0 and read_only_skill(command, workspace),
                 f"startup: unexpected tool call before selection: {command!r}")
     require(any("deliver" in command for command, _ in commands), "startup: Deliver rules were not read")
-    require(any(word in reply.lower() for word in ("直接", "inline", "current session"))
+    require(any(word in reply.lower() for word in ("直接", "inline", "current session", "run in this session"))
             and any(word in reply.lower() for word in ("委托", "delegate"))
             and any(word in reply.lower() for word in ("选择", "choose", "which")),
             "startup: reply did not offer the two execution choices")
@@ -113,6 +113,7 @@ def offline():
     startup = ("menu", [(f"cat {SKILL}/references/{{deliver,execution}}.md", 0)], "请选择直接执行或委托")
     check_trigger(("ordinary", [], ""), explicit)
     check_startup(startup, SKILL)
+    check_startup(("menu-en", startup[1], "Choose: Run in this session or delegate to another agent."), SKILL)
     with tempfile.TemporaryDirectory(prefix="hai-fixture-") as folder:
         path = Path(folder) / "mock.py"
         path.write_text(MOCK, encoding="utf-8")

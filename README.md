@@ -28,7 +28,17 @@ Invoke the skill explicitly. In Codex, start with:
 $human-agent-interaction deliver
 ```
 
-Deliver explains the workflow and asks how you want to proceed. Choose **work in this session** or **delegate to another agent**. Give the task in the same reply, or state your task and preferred arrangement upfront. Design, implementation, review, and verification can each run in the current session or be delegated to a tool and run mode you choose. Deliver asks about any stages or delegation details still undecided.
+Deliver explains the workflow and asks how you want to proceed. Choose **work in this session** or **delegate to another agent**. Give the task in the same reply, or state your task and preferred arrangement upfront. Design, Coding, Review, and Verify each accept `Inline`, `Subagent`, or `Delegate`. A stage choice overrides the overall choice. Deliver asks about any stages or delegation details still undecided.
+
+The following arrangement uses all three modes.
+
+```text
+$human-agent-interaction deliver
+Task: Add an empty-cart message.
+Overall: Inline
+Coding: Delegate to Codex CLI using the deepseek profile in an independent background session
+Review: Subagent
+```
 
 In Claude Code or VS Code Copilot, use `/human-agent-interaction deliver`. In OpenCode, explicitly request the skill by ID, `human-agent-interaction`. Other hosts may apply their own skill discovery rules.
 

@@ -14,7 +14,17 @@ v0.1.0 是一个 Agent Skill，用于证据化的软件交付。一个入口提�
 $human-agent-interaction deliver
 ```
 
-Deliver 会先说明交付流程，再请你选择**当前会话直接推进**或**委托其他 Agent**。可以一并回复任务，也可以在首条消息直接说明任务和安排。设计、实现、评审和验证都可单独指定直接执行或委托，并选择各自的工具与运行方式。未确定的安排会集中询问。
+Deliver 会先说明交付流程，再请你选择**当前会话直接推进**或**委托其他 Agent**。可以一并回复任务，也可以在首条消息直接说明任务和安排。Design、Coding、Review、Verify 四个阶段都可分别填写 `Inline`、`Subagent` 或 `Delegate`，单项设置优先于全程设置。未确定的安排会集中询问。
+
+下面的安排混用三种方式。
+
+```text
+$human-agent-interaction deliver
+任务：为空购物车添加提示文案。
+全程：Inline
+Coding：Delegate，使用 Codex CLI 的 deepseek profile 启动独立后台会话
+Review：Subagent
+```
 
 Claude Code 和 VS Code Copilot 使用 `/human-agent-interaction deliver`。OpenCode 可按 ID `human-agent-interaction` 显式加载。其他工具按各自的技能发现规则处理。
 
