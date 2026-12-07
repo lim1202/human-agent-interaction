@@ -4,7 +4,21 @@
 
 Human–Agent Interaction v0.1.0 is an Agent Skill for evidence-based software delivery. One entry point provides nine capabilities that can run independently or as part of Deliver. The workflow rules are maintained in the [skill references](skills/human-agent-interaction/references).
 
-## Install in local Codex
+## Install with npx skills
+
+Run this in the project where you want to use HAI.
+
+```sh
+npx skills add lim1202/human-agent-interaction --skill human-agent-interaction --agent codex --copy
+```
+
+This copies the full skill into the project. For user-wide installation, add `--global` and check for an existing HAI install first. For another host, select its agent ID, such as `claude-code`, `github-copilot`, or `opencode`. For reproducible installs, append `@<tag-or-full-commit>` to the repository name. [CLI options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) · [Agent IDs and paths](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+
+Open a new session in the target project and explicitly invoke HAI. For Codex, select it with `/skills` or `$`, then try `$human-agent-interaction deliver` without arguments. Expect a choice of execution modes before any project inspection. If it is missing, check `npx skills list` (add `--global` for user-wide installs) and confirm the session is in the intended project.
+
+HAI uses Markdown instructions and host tools. External agents, CLI profiles, and review tools are needed only for workflows that select them. The Python scripts in this repository are for maintainers.
+
+### Local Codex development with a symlink
 
 From the cloned repository, check the destination and create a user-level symlink only if it is absent. An existing file, directory, or dangling symlink requires inspection.
 
@@ -18,7 +32,7 @@ else
 fi
 ```
 
-In a fresh local Codex session in another project, use `/skills` or type `$` to select `human-agent-interaction`. See the [Codex skills guide](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) and the [Agent Skills specification](https://agentskills.io/specification).
+For a shell check, read `~/.agents/skills/human-agent-interaction/SKILL.md` directly or use `rg --files --follow ~/.agents/skills`. See the [Codex skills guide](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) and the [Agent Skills specification](https://agentskills.io/specification).
 
 ## Use
 
@@ -73,3 +87,7 @@ Record the host and HAI versions, each check's result, sanitized evidence (for e
 | OpenCode | | | | | |
 
 This is a test procedure and record template; an empty row is not a runtime result. These two checks do not establish behavior for other capabilities, long-running tasks, or every host version.
+
+## License
+
+HAI is licensed under the [MIT License](LICENSE).

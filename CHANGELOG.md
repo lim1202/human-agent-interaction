@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- License the repository under MIT and bundle the license with the installable skill.
+- Document npx skills installation, version pinning, and skill discovery in both README files.
 - Document Inline, Subagent, and Delegate as per-stage choices for Deliver.
 - Load execution guidance when needed, trim repeated delivery rules, and scope delegated result checks to the required coverage and evidence.
 - Show concise delegated task status in temporary terminals, keep full logs, and follow the runner’s default exit behavior.

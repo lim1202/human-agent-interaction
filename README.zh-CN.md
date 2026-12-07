@@ -4,11 +4,25 @@
 
 v0.1.0 是一个 Agent Skill，用于证据化的软件交付。一个入口提供九项能力，支持单独调用和 Deliver 组合编排。[能力规范](skills/human-agent-interaction/references)集中维护。
 
-## 安装与启动
+## 使用 npx skills 安装
 
-在仓库根目录执行 [用户级符号链接安装步骤](README.md#install-in-local-codex)。安装前检查同名路径，保留已有文件、目录及链接。然后在另一个项目的新本机 Codex 会话用 `/skills` 或输入 `$` 选中 `human-agent-interaction`。
+在准备使用 HAI 的项目目录执行。
 
-在 Codex 中显式调用 HAI：
+```sh
+npx skills add lim1202/human-agent-interaction --skill human-agent-interaction --agent codex --copy
+```
+
+此命令将完整技能复制到当前项目。需要用户级安装时加 `--global`，并先检查已有的同名安装。使用其他工具时可选择 `claude-code`、`github-copilot` 或 `opencode` 等 Agent ID。需要固定版本时，在仓库名后加 `@<标签或完整提交哈希>`。 [CLI 参数](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) · [Agent ID 与安装路径](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+
+在目标项目新开会话。在 Codex 中用 `/skills` 或输入 `$` 选中 HAI。若列表里找不到，先运行 `npx skills list` 检查安装范围。用户级安装加 `--global` 查看。
+
+开发 HAI 时可以采用[本机符号链接安装](README.md#local-codex-development-with-a-symlink)。用 shell 检查用户级链接时，可直接读取 `~/.agents/skills/human-agent-interaction/SKILL.md`，或用 `rg --files --follow ~/.agents/skills`。
+
+HAI 使用 Markdown 指令和宿主工具。外部 Agent、CLI profile 和评审工具按所选流程使用。仓库中的 Python 脚本用于维护验证。
+
+## 启动
+
+在 Codex 中显式调用 HAI。
 
 ```text
 $human-agent-interaction deliver
@@ -61,3 +75,7 @@ python3 -B scripts/run_acceptance.py
 | OpenCode | | | | | |
 
 此处是测试步骤与记录模板；空白行不代表已获得运行时结果。这两项检查不覆盖其他能力、长时任务或所有宿主版本。
+
+## 许可证
+
+HAI 采用 [MIT 许可证](LICENSE)。

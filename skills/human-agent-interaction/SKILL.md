@@ -1,6 +1,7 @@
 ---
 name: human-agent-interaction
 description: Apply a human–agent collaboration workflow for software delivery, requirements clarification, design, task delegation, code review, acceptance verification, technical explanation, retrospectives, or handoff. Use when the user explicitly invokes this skill.
+license: MIT
 disable-model-invocation: true
 metadata:
   version: "0.1.0"
