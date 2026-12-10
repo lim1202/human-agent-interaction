@@ -2,6 +2,8 @@
 
 按本机 Rex 指南确认会话、主机和工作目录，在不抢焦点的后台 Tab 启动交互式 Agent。以 Codex 为例，通过 CLI 的初始提示交接任务，使用已选 profile、沙箱和审批设置。
 
+新开后台交互会话前，向用户简报任务或阶段、Agent 与 profile（如有）、工作目录及启动方式，并明确询问是否启动。收到肯定答复后再打开 Tab 和提交初始提示。明确选择 Rex、工具或 profile 仍需此确认。继续使用已打开的原会话沿用原授权。
+
 ```sh
 rex run -s "$rex_session" -c "$workdir" --label "$task" --focus=false --json -- \
   codex --profile "$profile" --sandbox "$sandbox" "$initial_prompt"
