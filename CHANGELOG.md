@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Select interactive Codex delegation in verified Rex sessions, preserve explicit modes, and load Rex guidance on demand.
 - License the repository under MIT and bundle the license with the installable skill.
 - Document npx skills installation, version pinning, and skill discovery in both README files.
 - Document Inline, Subagent, and Delegate as per-stage choices for Deliver.
