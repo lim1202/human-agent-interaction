@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Group delegated tabs in the initiating Rex session by default and track terminal and agent IDs separately.
 - Ask for confirmation before opening a new interactive Rex delegation.
 - Make delegated activity traceable and clarify authorization for pushes that trigger deployment.
 - Select interactive Codex delegation in verified Rex sessions, preserve explicit modes, and load Rex guidance on demand.
